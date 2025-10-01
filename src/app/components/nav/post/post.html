@@ -1,0 +1,25 @@
+<form [formGroup]="postForm" (ngSubmit)="createPost()">
+  <h1>Create A Post</h1>
+  <div class="inputs">
+    <input type="text" placeholder="Title:" formControlName="title" />
+  </div>
+  <div class="inputs">
+    <input
+      type="text"
+      placeholder="Cover Image Url:"
+      formControlName="ImageUrl"
+    />
+  </div>
+  <div class="inputs">
+    <textarea
+      placeholder="Content:"
+      maxlength="300"
+      formControlName="content"
+    ></textarea>
+  </div>
+  <div class="inputs">
+    <button type="submit">Create Post</button>
+  </div>
+</form>
+
+<div class="overlay" (click)="closePopWindow()"></div>

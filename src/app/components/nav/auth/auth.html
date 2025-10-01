@@ -1,0 +1,61 @@
+<div class="pop-window">
+  @switch (authWindow) { @case ('login') {
+  <form [formGroup]="loginForm" (ngSubmit)="logIn()">
+    <h2>Log In</h2>
+    <div class="inputs">
+      <input type="email" placeholder="Email" formControlName="email" />
+    </div>
+    <div class="inputs">
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="password"
+      />
+    </div>
+    <div class="inputs">
+      <button type="submit">Log In</button>
+    </div>
+    <p>
+      Don't Have An Account?
+      <span (click)="authWindow ='register'">Register</span>
+    </p>
+  </form>
+  } @case ('register') {
+  <form [formGroup]="regForm" (ngSubmit)="register()">
+    <h2>Register</h2>
+    <div class="inputs">
+      <input
+        type="text"
+        placeholder="Display Name"
+        formControlName="displayName"
+      />
+    </div>
+    <div class="inputs">
+      <input type="email" placeholder="Email" formControlName="email" />
+    </div>
+    <div class="inputs">
+      <input
+        type="text"
+        placeholder="Avatar Url"
+        formControlName="avatarLink"
+      />
+    </div>
+    <div class="inputs">
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="password"
+      />
+    </div>
+    <div class="inputs">
+      <button type="submit">Register</button>
+    </div>
+    <p>
+      Already Have An Account?
+      <span (click)="authWindow ='login'">Log In</span>
+    </p>
+  </form>
+  } }
+</div>
+
+<div class="overlay" (click)="closePopWindow()"></div>
